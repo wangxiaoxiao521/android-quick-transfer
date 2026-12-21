@@ -1,5 +1,13 @@
 # 安卓快传 · AndroidQuickTransfer
 
+[English](README.en.md) | 简体中文
+
+[![GitHub stars](https://img.shields.io/github/stars/wangxiaoxiao521/android-quick-transfer?style=social)](https://github.com/wangxiaoxiao521/android-quick-transfer)
+[![Build](https://github.com/wangxiaoxiao521/android-quick-transfer/actions/workflows/build.yml/badge.svg)](https://github.com/wangxiaoxiao521/android-quick-transfer/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> 如果这个工具帮到了你，欢迎点一个 ⭐ **Star**，让更多 Mac 用户看到它。
+
 一个 macOS 原生的文件互传小工具：
 
 - **Android ↔ Mac**：通过 USB（ADB）浏览、导入、导出文件
@@ -7,6 +15,18 @@
 - 安卓 ↔ iPhone 可以经 Mac 中转
 
 它不依赖 MTP，所以不会被「预览 / 图像捕捉」抢占手机接口；不需要 Android File Transfer，也不需要在手机上安装任何 App。
+
+## 和其他工具对比
+
+| | Android File Transfer | OpenMTP | 安卓快传 |
+|---|---|---|---|
+| Android ↔ Mac | MTP | MTP（Kalam 等） | **ADB（USB 调试）** |
+| iPhone ↔ Mac | 不支持 | 不支持 | **Safari 网页快传（同一 Wi‑Fi）** |
+| 受「预览 / 图像捕捉」抢占 MTP 接口影响 | 会 | 会（常见 `LIBUSB_ERROR_NOT_FOUND`） | **不会**（不走 MTP） |
+| 需要在手机上安装 App | 否 | 否 | 否 |
+| 开源 | 否 | 是 | 是（MIT） |
+
+OpenMTP 是一个功能很完整的开源 MTP 工具。它在 macOS 上「识别不到手机」时，常常不是数据线的问题，而是「预览 / 图像捕捉」占着 MTP 接口——详见 [排查记录](docs/openmtp-mtp-conflict.md)。安卓快传的 Android 通道直接用 ADB 绕开这个冲突；代价是需要开启 USB 调试。
 
 ![安卓快传主界面](docs/screenshot.png)
 
