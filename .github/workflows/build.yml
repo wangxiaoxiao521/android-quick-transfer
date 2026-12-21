@@ -1,0 +1,26 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Android Platform Tools
+        run: brew install --cask android-platform-tools
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AndroidQuickTransfer-macOS-arm64
+          path: dist/安卓快传-1.0.0-macOS-arm64.zip
+          if-no-files-found: error

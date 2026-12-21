@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Local build products (the release zip in dist/ is kept on purpose)
+build/
+dist/安卓快传.app/
+
+# Xcode / SwiftPM leftovers
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+
+# Local scratch
+*.swp
+*~
